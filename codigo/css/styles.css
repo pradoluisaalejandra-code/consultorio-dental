@@ -1,0 +1,60 @@
+/* ===== Sierra Dental · identidad común ===== */
+:root { --pine:#1f3d2f; --pine-2:#2d5541; --sand:#f4ecdd; --sand-2:#e6d9c0; --card:#fffaf0; --clay:#b64a33; --clay-d:#98391f; --ink:#1b2a22; --muted:#4a5a50; --brand:var(--pine); }
+body { font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--sand); color:var(--ink); }
+h1,h2,h3,.serif { font-family:"Fraunces",Georgia,"Times New Roman",serif; font-weight:700; letter-spacing:-.01em; }
+.text-body-secondary { color:var(--muted)!important; }
+
+/* Botones */
+.btn-primary { --bs-btn-bg:var(--pine); --bs-btn-border-color:var(--pine); --bs-btn-hover-bg:var(--pine-2); --bs-btn-hover-border-color:var(--pine-2); --bs-btn-active-bg:var(--pine-2); --bs-btn-active-border-color:var(--pine-2); }
+.btn-accent { background:var(--clay); color:#fff; border:0; font-weight:600; }
+.btn-accent:hover { background:var(--clay-d); color:#fff; }
+.btn-ghost { color:#fff; border:2px solid rgba(255,255,255,.55); font-weight:600; }
+.btn-ghost:hover { background:rgba(255,255,255,.12); color:#fff; }
+
+/* Navegación (adaptable: nunca se sale del ancho) */
+.navbar { background:var(--pine); }
+.navbar .navbar-brand { display:flex; align-items:center; gap:.5rem; font-family:"Fraunces",Georgia,serif; font-weight:700; font-size:1.25rem; }
+.navbar .nav-link { color:#dbe8dd; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color:#fff; }
+.navbar > .container { flex-wrap:wrap; row-gap:.25rem; }
+.navbar .navbar-nav { flex-direction:row; flex-wrap:wrap; }
+@media (max-width:575.98px) {
+  .navbar .navbar-brand { font-size:1.05rem; margin-right:.5rem; }
+  .navbar .nav-link { padding:.4rem .5rem; font-size:.9rem; }
+}
+
+/* Tarjetas, estados y foco */
+.card { background:var(--card); border:1px solid var(--sand-2); border-radius:.9rem; box-shadow:none; }
+.badge-estado-programada { background:#dcebdf; color:var(--pine); }
+.badge-estado-cancelada { background:#f6ddd6; color:#7d2a17; }
+.cita-cancelada { opacity:.65; }
+a:focus-visible, button:focus-visible, .form-control:focus, .form-select:focus { outline:3px solid var(--clay); outline-offset:2px; }
+img, svg { max-width:100%; }
+html, body { max-width:100%; overflow-x:hidden; }
+
+/* ===== Portada ===== */
+.hero { background:var(--pine); color:#fff; padding:4rem 0 0; }
+.hero h1 { font-size:clamp(2.2rem,6.5vw,3.9rem); line-height:1.08; max-width:15ch; }
+.hero h1 em { color:#f0b9a6; font-style:italic; }
+.hero p { color:#d3e3d8; max-width:44ch; font-size:1.1rem; }
+.hero .montanas { display:block; width:100%; height:110px; margin-top:2.5rem; }
+.porque .num { font-family:"Fraunces",Georgia,serif; font-size:2.2rem; font-weight:700; color:var(--clay); line-height:1; }
+.servicio { border-top:4px solid var(--clay); transition:transform .2s ease, box-shadow .2s ease; }
+.servicio:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(31,61,47,.12); }
+.servicio h3 { font-size:1.25rem; }
+.servicio .precio { color:var(--clay-d); font-weight:600; }
+.info { background:var(--pine); color:#e6efe8; border-radius:1rem; }
+.info h2 { color:#fff; }
+.pie { background:var(--pine); color:#cfe0d4; }
+@media (prefers-reduced-motion:reduce) { .servicio { transition:none; } .servicio:hover { transform:none; } }
+
+/* ===== Vista de citas: tranquila y enfocada ===== */
+.resumen { background:var(--pine); color:#e6efe8; border-radius:1rem; padding:1.5rem; }
+@media (min-width:992px) { .resumen { position:sticky; top:1.5rem; } }
+.resumen h2 { color:#fff; font-size:1.3rem; }
+.resumen dt { font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; color:#a9c4b2; font-weight:600; }
+.resumen dd { font-family:"Fraunces",Georgia,serif; font-size:1.15rem; margin:0 0 1rem; color:#fff; }
+.resumen dd::first-letter { text-transform:uppercase; }
+.form-cita fieldset { border:0; padding:0; margin:0 0 1.75rem; }
+.paso { float:none; width:auto; padding:0; display:flex; align-items:center; gap:.6rem; margin-bottom:1rem; font-family:"Fraunces",Georgia,serif; font-size:1.15rem; font-weight:700; }
+.paso span { display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--clay); color:#fff; font:600 .9rem "Outfit",sans-serif; }

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agenda tu cita dental en Sierra Dental: elige servicio, fecha y horario.">
+  <title>Agendar cita | Sierra Dental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false"><path d="M2 34 15 12l7 11 5-7 11 18Z" fill="#f4ecdd"/><path d="M14 22c0-3 3-4 5-2 2-2 5-1 5 2 0 4-2 6-2 10 0 1-1 1-1 0l-1-4-1 4c0 1-1 1-1 0 0-4-4-6-4-10Z" fill="#b64a33"/></svg>
+        Sierra Dental
+      </a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link active" href="cita.html">Agendar</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Personal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+    <h1 class="h2 mb-1">Agenda tu cita</h1>
+    <p class="text-body-secondary mb-4">Todos los campos son obligatorios, excepto el motivo.</p>
+    <div id="alerta" class="d-none"></div>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-8 order-1 order-lg-2">
+        <form id="f" novalidate class="form-cita card card-body p-4">
+          <fieldset>
+            <legend class="paso"><span>1</span> Servicio y horario</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="servicio_id" class="form-label">Servicio</label>
+                <select id="servicio_id" name="servicio_id" class="form-select" required><option value="">Cargando…</option></select>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input id="fecha" name="fecha" class="form-control" type="date" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="hora" class="form-label">Horario</label>
+                <select id="hora" name="hora" class="form-select" required><option value="">Primero elige una fecha</option></select>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend class="paso"><span>2</span> Tus datos</legend>
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="paciente" class="form-label">Nombre completo</label>
+                <input id="paciente" name="paciente" class="form-control" maxlength="100" autocomplete="name" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="telefono" class="form-label">Teléfono celular (10 dígitos)</label>
+                <input id="telefono" name="telefono" class="form-control" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="correo" class="form-label">Correo electrónico</label>
+                <input id="correo" name="correo" class="form-control" type="email" autocomplete="email" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-12">
+                <label for="motivo" class="form-label">Motivo de consulta (opcional)</label>
+                <textarea id="motivo" name="motivo" class="form-control" rows="3" maxlength="300"></textarea>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+          </fieldset>
+          <button id="btn" class="btn btn-accent btn-lg w-100" type="submit">Reservar cita</button>
+        </form>
+      </div>
+
+      <aside class="col-12 col-lg-4 order-2 order-lg-1" aria-label="Resumen de tu cita">
+        <div class="resumen">
+          <h2 class="mb-3">Tu cita</h2>
+          <dl class="mb-0">
+            <dt>Servicio</dt><dd id="rServ">Por elegir</dd>
+            <dt>Fecha</dt><dd id="rFecha">Por elegir</dd>
+            <dt>Horario</dt><dd id="rHora">Por elegir</dd>
+          </dl>
+          <p class="small mb-0">Atendemos de 8:00 a 18:00 h. La última cita del día es a las 17:00 h.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="pie py-4 mt-4"><div class="container small">Sierra Dental · Atención de 8:00 a 18:00 h · Proyecto académico</div></footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const f = document.getElementById("f"), alerta = document.getElementById("alerta"), btn = document.getElementById("btn");
+    f.fecha.min = hoyISO();
+
+    function resumen() {
+      const t = (id, v) => (document.getElementById(id).textContent = v);
+      t("rServ", f.servicio_id.value ? f.servicio_id.selectedOptions[0].textContent : "Por elegir");
+      t("rFecha", f.fecha.value ? new Date(f.fecha.value + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long" }) : "Por elegir");
+      t("rHora", f.hora.value ? f.hora.value + " h" : "Por elegir");
+    }
+    f.addEventListener("change", resumen);
+
+    (async () => {
+      try {
+        const lista = await getServicios();
+        f.servicio_id.innerHTML = '<option value="">Selecciona un servicio</option>' +
+          lista.map((s) => `<option value="${Number(s.id)}">${esc(s.nombre)}</option>`).join("");
+        const pre = Number(new URLSearchParams(location.search).get("servicio"));
+        if (pre) f.servicio_id.value = String(pre);
+        resumen();
+      } catch (e) {
+        console.error(e);
+        avisar(alerta, "danger", "No se pudieron cargar los servicios. Recarga la página.");
+      }
+    })();
+
+    f.fecha.addEventListener("change", () => cargarHoras(f.hora, f.fecha.value).then(resumen).catch(() => avisar(alerta, "danger", "No se pudieron cargar los horarios.")));
+
+    f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      alerta.className = "d-none";
+      const d = Object.fromEntries(new FormData(f));
+      d.paciente = (d.paciente || "").trim();
+      d.correo = (d.correo || "").trim();
+      d.motivo = (d.motivo || "").trim() || null;
+      d.servicio_id = d.servicio_id ? Number(d.servicio_id) : null;
+      const errs = validarCita(d);
+      pintarErrores(f, errs);
+      if (Object.keys(errs).length) return f.querySelector(".is-invalid").focus();
+      btn.disabled = true;
+      try {
+        await crearCita(d);
+        avisar(alerta, "success", `¡Cita registrada! Te esperamos el ${d.fecha} a las ${d.hora} h.`);
+        f.reset();
+        pintarErrores(f, {});
+        f.hora.innerHTML = '<option value="">Primero elige una fecha</option>';
+        resumen();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (e) {
+        avisar(alerta, "danger", e.message);
+        if (f.fecha.value) cargarHoras(f.hora, f.fecha.value).catch(() => {});
+      }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

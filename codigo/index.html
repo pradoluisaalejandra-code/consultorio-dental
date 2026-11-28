@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sierra Dental: consulta nuestros servicios y agenda tu cita dental en línea.">
+  <title>Sierra Dental | Servicios y citas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false"><path d="M2 34 15 12l7 11 5-7 11 18Z" fill="#f4ecdd"/><path d="M14 22c0-3 3-4 5-2 2-2 5-1 5 2 0 4-2 6-2 10 0 1-1 1-1 0l-1-4-1 4c0 1-1 1-1 0 0-4-4-6-4-10Z" fill="#b64a33"/></svg>
+        Sierra Dental
+      </a>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="cita.html">Agendar</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Personal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Tu sonrisa, en <em>buenas manos</em></h1>
+      <p class="mt-3 mb-4">Agenda en línea en un minuto, sin llamadas ni esperas. Atendemos de 8:00 a 18:00 h.</p>
+      <a class="btn btn-accent btn-lg me-2" href="cita.html">Agendar cita</a>
+      <a class="btn btn-ghost btn-lg" href="#servicios">Ver servicios</a>
+    </div>
+    <svg class="montanas" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 80 180 35l150 30 190-45 200 50 180-40 200 35 180-35 160 25v55H0Z" fill="#2d5541"/>
+      <path d="M0 95 220 60l200 28 220-38 220 40 220-32 200 30 160-20v42H0Z" fill="#f4ecdd"/>
+    </svg>
+  </header>
+
+  <main>
+    <section class="container py-5 porque" aria-labelledby="t-porque">
+      <h2 id="t-porque" class="h3 mb-4">Por qué elegirnos</h2>
+      <div class="row g-4">
+        <div class="col-12 col-md-4"><p class="num mb-2">01</p><h3 class="h5">Reserva sin llamar</h3><p class="text-body-secondary mb-0">Elige servicio, día y hora desde tu celular y recibe la confirmación al momento.</p></div>
+        <div class="col-12 col-md-4"><p class="num mb-2">02</p><h3 class="h5">Precios a la vista</h3><p class="text-body-secondary mb-0">Cada servicio muestra su duración y el precio desde, para que sepas qué esperar antes de reservar.</p></div>
+        <div class="col-12 col-md-4"><p class="num mb-2">03</p><h3 class="h5">Tus datos, protegidos</h3><p class="text-body-secondary mb-0">Solo el personal autorizado puede consultar o modificar las citas.</p></div>
+      </div>
+    </section>
+
+    <section id="servicios" class="container pb-5" aria-labelledby="t-serv">
+      <h2 id="t-serv" class="h3 mb-4">Nuestros servicios</h2>
+      <div id="servicios-lista" class="row g-3" aria-live="polite"><p class="text-body-secondary">Cargando servicios…</p></div>
+    </section>
+
+    <section class="container pb-5">
+      <div class="info p-4 p-md-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div><h2 class="h4 mb-1">¿Listo para agendar?</h2><p class="mb-0">Elige tu servicio, el día y la hora en menos de un minuto.</p></div>
+        <a class="btn btn-accent btn-lg" href="cita.html">Agendar cita</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie py-4">
+    <div class="container small">Sierra Dental · Atención de 8:00 a 18:00 h · Proyecto académico</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (async () => {
+      const cont = document.getElementById("servicios-lista");
+      try {
+        const lista = await getServicios();
+        cont.innerHTML = lista.map((s) => `
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card servicio h-100"><div class="card-body d-flex flex-column">
+              <h3>${esc(s.nombre)}</h3>
+              <p class="text-body-secondary">${esc(s.descripcion)}</p>
+              <p class="small mb-3">${Number(s.duracion_min)} min · <span class="precio">Desde $${Number(s.precio_desde).toLocaleString("es-MX")}</span></p>
+              <a class="btn btn-primary mt-auto" href="cita.html?servicio=${Number(s.id)}" aria-label="Agendar ${esc(s.nombre)}">Agendar</a>
+            </div></article>
+          </div>`).join("");
+      } catch (e) {
+        console.error(e);
+        cont.innerHTML = '<p class="text-danger">No se pudo cargar el catálogo. Intenta de nuevo en unos minutos.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>
