@@ -126,3 +126,16 @@ create policy "personal modifica citas"
   on public.citas for update
   to authenticated
   using (true) with check (true);
+
+-- ---------- Permisos de la API (necesarios en proyectos nuevos de Supabase) ----------
+-- Los permisos base se otorgan aquí; RLS decide después qué filas puede ver o modificar cada rol.
+
+grant usage on schema public to anon, authenticated;
+
+grant select on public.servicios to anon, authenticated;
+grant insert, update, delete on public.servicios to authenticated;
+
+grant insert on public.citas to anon, authenticated;
+grant select, update on public.citas to authenticated;
+
+grant execute on function public.horas_ocupadas(date) to anon, authenticated;

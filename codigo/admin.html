@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Panel del personal para gestionar las citas del consultorio.">
-  <title>Panel del personal | Sonrisa Dental</title>
+  <meta name="description" content="Panel del personal de Sierra Dental para gestionar las citas.">
+  <title>Panel del personal | Sierra Dental</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/styles.css" rel="stylesheet">
 </head>
 <body>
   <nav class="navbar navbar-expand navbar-dark">
     <div class="container">
-      <a class="navbar-brand" href="index.html">Sonrisa Dental</a>
-      <ul class="navbar-nav ms-auto align-items-center">
+      <a class="navbar-brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false"><path d="M2 34 15 12l7 11 5-7 11 18Z" fill="#f4ecdd"/><path d="M14 22c0-3 3-4 5-2 2-2 5-1 5 2 0 4-2 6-2 10 0 1-1 1-1 0l-1-4-1 4c0 1-1 1-1 0 0-4-4-6-4-10Z" fill="#b64a33"/></svg>
+        Sierra Dental
+      </a>
+      <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Servicios</a></li>
         <li class="nav-item"><a class="nav-link" href="cita.html">Agendar</a></li>
         <li class="nav-item"><a class="nav-link active" href="admin.html">Personal</a></li>
@@ -25,39 +28,47 @@
 
   <main class="container py-4">
     <!-- Login -->
-    <section id="login" class="mx-auto" style="max-width: 420px">
-      <h1 class="h3 mb-3">Acceso del personal</h1>
-      <div id="loginMsg" class="d-none"></div>
-      <form id="loginForm" class="card card-body" novalidate>
-        <label for="email" class="form-label">Correo</label>
-        <input id="email" class="form-control mb-3" type="email" autocomplete="username" required>
-        <label for="pass" class="form-label">Contraseña</label>
-        <input id="pass" class="form-control mb-3" type="password" autocomplete="current-password" required>
-        <button class="btn btn-primary" type="submit">Iniciar sesión</button>
-        <p id="hint" class="small text-body-secondary mt-3 mb-0 d-none"></p>
-      </form>
+    <section id="login" class="mx-auto my-4" style="max-width:420px">
+      <div class="card overflow-hidden">
+        <div class="bg-pine p-4"><h1 class="h4 mb-1">Acceso del personal</h1><p class="small mb-0 opacity-75">Solo para el equipo de Sierra Dental</p></div>
+        <form id="loginForm" class="card-body p-4" novalidate>
+          <div id="loginMsg" class="d-none"></div>
+          <label for="email" class="form-label">Correo</label>
+          <input id="email" class="form-control mb-3" type="email" autocomplete="username" required>
+          <label for="pass" class="form-label">Contraseña</label>
+          <input id="pass" class="form-control mb-3" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary w-100" type="submit">Iniciar sesión</button>
+          <p id="hint" class="small text-body-secondary mt-3 mb-0 d-none"></p>
+        </form>
+      </div>
     </section>
 
     <!-- Panel (solo visible con sesión) -->
     <section id="panel" class="d-none">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Citas</h1>
+        <h1 class="h3 mb-0">Agenda de citas</h1>
         <button id="salir" class="btn btn-outline-secondary btn-sm" type="button">Cerrar sesión</button>
       </div>
       <div id="msg" class="d-none"></div>
 
-      <form id="filtros" class="card card-body mb-4" aria-label="Filtros de citas">
-        <div class="row g-3 align-items-end">
-          <div class="col-12 col-md-3"><label for="fFecha" class="form-label">Fecha</label><input id="fFecha" type="date" class="form-control"></div>
-          <div class="col-12 col-md-3"><label for="fPac" class="form-label">Paciente</label><input id="fPac" class="form-control" placeholder="Buscar por nombre"></div>
-          <div class="col-12 col-md-3"><label for="fServ" class="form-label">Servicio</label><select id="fServ" class="form-select"></select></div>
-          <div class="col-12 col-md-3"><label for="fEst" class="form-label">Estado</label>
+      <div class="row g-2 mb-3" aria-live="polite">
+        <div class="col-4"><div class="stat"><strong id="sTot">0</strong><span>Mostradas</span></div></div>
+        <div class="col-4"><div class="stat"><strong id="sProg">0</strong><span>Programadas</span></div></div>
+        <div class="col-4"><div class="stat"><strong id="sHoy">0</strong><span>Para hoy</span></div></div>
+      </div>
+
+      <form id="filtros" class="card card-body p-3 mb-3" aria-label="Filtros de citas">
+        <div class="row g-2 align-items-end">
+          <div class="col-6 col-md-3"><label for="fFecha" class="form-label small mb-1">Fecha</label><input id="fFecha" type="date" class="form-control"></div>
+          <div class="col-6 col-md-3"><label for="fPac" class="form-label small mb-1">Paciente</label><input id="fPac" class="form-control" placeholder="Nombre"></div>
+          <div class="col-6 col-md-3"><label for="fServ" class="form-label small mb-1">Servicio</label><select id="fServ" class="form-select"></select></div>
+          <div class="col-6 col-md-2"><label for="fEst" class="form-label small mb-1">Estado</label>
             <select id="fEst" class="form-select"><option value="">Todos</option><option value="programada">Programadas</option><option value="cancelada">Canceladas</option></select></div>
-          <div class="col-12"><button id="limpiar" class="btn btn-outline-secondary btn-sm" type="button">Limpiar filtros</button></div>
+          <div class="col-12 col-md-1"><button id="limpiar" class="btn btn-outline-secondary w-100" type="button">Limpiar</button></div>
         </div>
       </form>
 
-      <div id="lista" class="row g-3" aria-live="polite"></div>
+      <div id="lista" class="d-grid gap-2" aria-live="polite"></div>
     </section>
   </main>
 
@@ -81,6 +92,7 @@
   <script src="js/app.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
+    const fmt = (iso) => new Date(iso + "T12:00").toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short" });
     let CITAS = [], editando = null;
     const modal = new bootstrap.Modal($("modalReag"));
     if (DEMO) { $("hint").textContent = "Demostración: admin@demo.com / demo1234"; $("hint").classList.remove("d-none"); }
@@ -100,22 +112,23 @@
       } catch (e) { avisar($("msg"), "danger", "No se pudieron cargar las citas: " + e.message); }
     }
     function pintar() {
+      const prog = CITAS.filter((c) => c.estado === "programada");
+      $("sTot").textContent = CITAS.length;
+      $("sProg").textContent = prog.length;
+      $("sHoy").textContent = prog.filter((c) => c.fecha === hoyISO()).length;
       $("lista").innerHTML = CITAS.length ? CITAS.map((c) => `
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="card h-100 ${c.estado === "cancelada" ? "cita-cancelada" : ""}"><div class="card-body">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <h2 class="h6 mb-0">${esc(c.paciente)}</h2>
-              <span class="badge badge-estado-${esc(c.estado)}">${esc(c.estado)}</span>
-            </div>
-            <p class="mb-1"><strong>${esc(c.fecha)}</strong> a las <strong>${esc(c.hora)}</strong> h</p>
-            <p class="mb-1">${esc(c.servicios?.nombre)}</p>
-            <p class="small text-body-secondary mb-1">${esc(c.telefono)} · ${esc(c.correo)}</p>
-            ${c.motivo ? `<p class="small mb-2">${esc(c.motivo)}</p>` : ""}
-            ${c.estado === "programada" ? `<div class="d-flex gap-2 mt-2">
-              <button class="btn btn-sm btn-primary" data-acc="reag" data-id="${Number(c.id)}">Reagendar</button>
-              <button class="btn btn-sm btn-outline-danger" data-acc="canc" data-id="${Number(c.id)}">Cancelar cita</button></div>` : ""}
-          </div></article>
-        </div>`).join("") : '<p class="text-body-secondary">No hay citas con esos filtros. Prueba limpiar los filtros.</p>';
+        <article class="fila ${c.estado === "cancelada" ? "cita-cancelada" : ""}">
+          <div class="fila-hora"><strong>${esc(c.hora)}</strong><span>${esc(fmt(c.fecha))}</span></div>
+          <div class="fila-datos">
+            <h2 class="h6 mb-1">${esc(c.paciente)} <span class="badge badge-estado-${esc(c.estado)} ms-1">${esc(c.estado)}</span></h2>
+            <p>${esc(c.servicios?.nombre)}</p>
+            <p class="small text-body-secondary">${esc(c.telefono)} · ${esc(c.correo)}</p>
+            ${c.motivo ? `<p class="small">${esc(c.motivo)}</p>` : ""}
+          </div>
+          <div class="fila-acc">${c.estado === "programada" ? `
+            <button class="btn btn-sm btn-primary" data-acc="reag" data-id="${Number(c.id)}">Reagendar</button>
+            <button class="btn btn-sm btn-outline-danger" data-acc="canc" data-id="${Number(c.id)}">Cancelar</button>` : ""}</div>
+        </article>`).join("") : '<p class="text-body-secondary">No hay citas con esos filtros. Prueba limpiar los filtros.</p>';
     }
 
     $("loginForm").addEventListener("submit", async (ev) => {

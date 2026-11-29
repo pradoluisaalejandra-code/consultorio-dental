@@ -58,3 +58,20 @@ html, body { max-width:100%; overflow-x:hidden; }
 .form-cita fieldset { border:0; padding:0; margin:0 0 1.75rem; }
 .paso { float:none; width:auto; padding:0; display:flex; align-items:center; gap:.6rem; margin-bottom:1rem; font-family:"Fraunces",Georgia,serif; font-size:1.15rem; font-weight:700; }
 .paso span { display:inline-grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--clay); color:#fff; font:600 .9rem "Outfit",sans-serif; }
+
+/* ===== Panel del personal: compacto y práctico ===== */
+.bg-pine { background:var(--pine); color:#fff; }
+.stat { background:var(--card); border:1px solid var(--sand-2); border-radius:.75rem; padding:.75rem 1rem; }
+.stat strong { display:block; font-family:"Fraunces",Georgia,serif; font-size:1.7rem; line-height:1; }
+.stat span { font-size:.8rem; color:var(--muted); }
+.fila { display:grid; grid-template-columns:6rem 1fr auto; gap:1rem; align-items:center; background:var(--card); border:1px solid var(--sand-2); border-left:5px solid var(--pine); border-radius:.75rem; padding:.8rem 1rem; }
+.fila.cita-cancelada { border-left-color:#c9a79d; }
+.fila-hora strong { display:block; font-family:"Fraunces",Georgia,serif; font-size:1.4rem; line-height:1; }
+.fila-hora span { display:block; font-size:.78rem; color:var(--muted); }
+.fila-hora span::first-letter { text-transform:uppercase; }
+.fila-datos p { margin:0; }
+.fila-acc { display:flex; gap:.5rem; }
+@media (max-width:767.98px) {
+  .fila { grid-template-columns:1fr; gap:.5rem; }
+  .fila-hora { display:flex; gap:.6rem; align-items:baseline; }
+}
