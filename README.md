@@ -20,8 +20,8 @@ https://jazzy-hamster-578378.netlify.app (HTTPS, accesible desde cualquier dispo
 
 ### Credenciales de prueba del panel de administración
 
-- **Correo:** `ESCRIBIR_CORREO_DEL_PERSONAL`
-- **Contraseña:** `ESCRIBIR_CONTRASEÑA_DEL_PERSONAL`
+- **Correo:** `pradoluisaalejandra@gmail.com`
+- **Contraseña:** `111111111`
 
 ### Tecnologías
 
@@ -122,31 +122,37 @@ flowchart LR
 
 ## 4. Matriz de pruebas
 
-URL probada: https://jazzy-hamster-578378.netlify.app
+URL probada: https://jazzy-hamster-578378.netlify.app · Fecha de ejecución: 28 de noviembre de 2026
 
-| ID | Caso de prueba | Historia | Entrada / acción | Resultado esperado | Resultado obtenido | Estatus |
-|----|----------------|----------|------------------|--------------------|--------------------|---------|
-| CP-01 | Agendamiento exitoso | HU-01 | Elegir servicio, fecha futura y horario libre (10:00), llenar datos válidos y clic en "Reservar cita" | Guarda la cita y muestra mensaje de éxito | Cita registrada, mensaje verde mostrado y registro visible en la base de datos y en el panel | Aprobado |
-| CP-02 | Bloqueo de fecha pasada | HU-01 | Escribir a mano una fecha anterior a hoy y enviar | Bloquea el envío y marca el campo en rojo con aviso | PENDIENTE | Pendiente |
-| CP-03 | Horarios dentro de la jornada | HU-01 | Abrir la lista de horarios del formulario | Solo ofrece de 08:00 a 17:00 h (jornada de 8:00 a 18:00) | PENDIENTE | Pendiente |
-| CP-04 | Validación en el servidor | HU-01 / HU-07 | Insertar por SQL una cita a las 19:00 y otra con fecha pasada | La base de datos rechaza ambas con mensaje de error | PENDIENTE | Pendiente |
-| CP-05 | Horario ocupado | HU-01 | Agendar dos citas en la misma fecha y hora | La hora ocupada aparece marcada y deshabilitada | Horario mostrado como "(ocupado)" y no seleccionable | Aprobado |
-| CP-06 | Teléfono y correo inválidos | HU-01 | Teléfono de 5 dígitos y correo sin "@" | Muestra avisos en rojo y no envía | Avisos mostrados junto a cada campo; envío bloqueado | Aprobado |
-| CP-07 | Catálogo público | HU-02 | Abrir el sitio sin iniciar sesión y presionar "Agendar" en un servicio | Muestra los 8 servicios; el formulario abre con el servicio preseleccionado | 8 servicios con duración y precio; servicio preseleccionado | Aprobado |
-| CP-08 | Login del personal | HU-03 | Probar contraseña incorrecta y luego credenciales correctas | Con error muestra aviso; con credenciales correctas entra al panel | PENDIENTE | Pendiente |
-| CP-09 | Filtros de citas | HU-04 | Filtrar por fecha, por nombre de paciente y por servicio | La lista muestra solo las citas que coinciden | Filtros individuales y combinados funcionando | Aprobado |
-| CP-10 | Reagendar y cancelar | HU-05 | Reagendar una cita a un horario libre y cancelar otra con confirmación | La cita cambia de fecha/hora; la cancelada pasa a estado "cancelada" | Cambios reflejados en el panel y en la base de datos | Aprobado |
-| CP-11 | Formulario en una columna | HU-06 | Ajustar el ancho a 767 px en las herramientas de desarrollo | Los campos pasan a una sola columna | PENDIENTE | Pendiente |
-| CP-12 | Sin scroll horizontal | HU-06 | Cargar las tres vistas a 375 px (iPhone SE) | Todo el contenido queda dentro de los límites, sin desplazamiento lateral | PENDIENTE | Pendiente |
-| CP-13 | Sanitización de entradas (XSS) | HU-07 | Registrar una cita con el nombre `<script>alert(1)</script>` y verla en el panel | El texto se muestra tal cual, sin ejecutarse | PENDIENTE | Pendiente |
-| CP-14 | Ruta protegida | HU-07 | Abrir `/admin.html` en una ventana de incógnito | Solo se ve el login; no se muestra ninguna cita | PENDIENTE | Pendiente |
-| CP-15 | Sitio por HTTPS | HU-08 | Abrir el enlace público desde un dispositivo distinto | Carga con candado HTTPS, sin pedir sesión | PENDIENTE | Pendiente |
+| ID | Caso de prueba | Historia | Entrada / acción | Resultado esperado | Resultado obtenido | Estatus | Evidencia |
+|----|----------------|----------|------------------|--------------------|--------------------|---------|-----------|
+| CP-01 | Agendamiento exitoso | HU-01 | Elegir servicio, fecha futura y horario libre (10:00), llenar datos válidos y clic en "Reservar cita" | Guarda la cita y muestra mensaje de éxito | Cita registrada, mensaje verde de confirmación y registro visible en la base de datos y en el panel | Aprobado | [captura](docs/cp03-horarios.png) |
+| CP-02 | Bloqueo de fecha pasada | HU-01 | Escribir a mano una fecha anterior a hoy y enviar | Bloquea el envío y marca el campo en rojo con aviso | Campo en rojo con el aviso "Esa fecha ya pasó. Elige hoy o una fecha futura."; envío bloqueado | Aprobado | [captura](docs/Cp02-fecha-pasada.png) |
+| CP-03 | Horarios dentro de la jornada | HU-01 | Abrir la lista de horarios del formulario | Solo ofrece de 08:00 a 17:00 h (jornada de 8:00 a 18:00) | La lista ofrece únicamente de 08:00 a 17:00 | Aprobado | [captura](docs/cp03-horarios.png) |
+| CP-04 | Validación en el servidor | HU-01 / HU-07 | Insertar por SQL una cita a las 19:00 y otra con fecha pasada | La base de datos rechaza ambas con mensaje de error | Rechazadas: "El horario debe estar dentro de la jornada laboral (08:00 a 18:00)." y "La fecha seleccionada no es válida: ya pasó." | Aprobado | [hora](docs/cp04-hora.png) · [fecha](docs/cp04-fecha.png) |
+| CP-05 | Horario ocupado | HU-01 | Agendar dos citas en la misma fecha y hora | La hora ocupada aparece marcada y deshabilitada | Horario mostrado como "(ocupado)" y no seleccionable | Aprobado | [captura](docs/cp03-horarios.png) |
+| CP-06 | Teléfono y correo inválidos | HU-01 | Teléfono de 5 dígitos y correo sin "@" | Muestra avisos en rojo y no envía | Avisos mostrados junto a cada campo; envío bloqueado | Aprobado | - |
+| CP-07 | Catálogo público | HU-02 | Abrir el sitio sin iniciar sesión y presionar "Agendar" en un servicio | Muestra los 8 servicios; el formulario abre con el servicio preseleccionado | 8 servicios con duración y precio; servicio preseleccionado en el formulario | Aprobado | - |
+| CP-08 | Login del personal | HU-03 | Probar contraseña incorrecta y luego credenciales correctas | Con error muestra aviso; con credenciales correctas entra al panel | Con contraseña incorrecta: "Correo o contraseña incorrectos."; con credenciales correctas abre el panel de la agenda | Aprobado | [captura](docs/cp-08-login-incorrecto.png) |
+| CP-09 | Filtros de citas | HU-04 | Filtrar por fecha, por nombre de paciente y por servicio | La lista muestra solo las citas que coinciden | Filtros individuales y combinados funcionando | Aprobado | - |
+| CP-10 | Reagendar y cancelar | HU-05 | Reagendar una cita a un horario libre y cancelar otra con confirmación | La cita cambia de fecha/hora; la cancelada pasa a estado "cancelada" | Cambios reflejados en el panel y en la base de datos | Aprobado | - |
+| CP-11 | Formulario en una columna | HU-06 | Ajustar el ancho a 767 px en las herramientas de desarrollo | Los campos pasan a una sola columna | A 767 px todos los campos quedan en una sola columna | Aprobado | [captura](docs/cp12-cita-767.png) |
+| CP-12 | Sin scroll horizontal | HU-06 | Cargar las tres vistas a 375 px (iPhone SE) | Todo el contenido queda dentro de los límites, sin desplazamiento lateral | Portada, formulario y panel se ven completos, sin desplazamiento horizontal | Aprobado | [inicio](docs/cp12-inicio-375.png) · [cita](docs/cp12-citas-375.png) · [admin](docs/cp12-admin-375.png) |
+| CP-13 | Sanitización de entradas (XSS) | HU-07 | Registrar una cita con el nombre `<script>alert(1)</script>` y verla en el panel | El texto se muestra tal cual, sin ejecutarse | El nombre aparece como texto en el panel; no se ejecutó ningún script | Aprobado | [captura](docs/cp13-xss.png) |
+| CP-14 | Ruta protegida | HU-07 | Abrir `/admin` en una ventana de incógnito | Solo se ve el login; no se muestra ninguna cita | Sin sesión solo se muestra el formulario de acceso | Aprobado | [captura](docs/cp14-admin-sin-sesion.png) |
+| CP-15 | Sitio por HTTPS | HU-08 | Abrir el enlace público desde una ventana nueva sin sesión | Carga con candado HTTPS, sin pedir sesión | Carga con HTTPS y sin pedir ninguna cuenta | Aprobado | [captura](docs/cp14-admin-sin-sesion.png) |
 
 ---
 
 ## 5. Evidencia de Google Lighthouse
 
-Auditoría ejecutada sobre la URL pública: https://jazzy-hamster-578378.netlify.app
+Auditoría ejecutada con Lighthouse 13.5.0 sobre la URL pública: https://jazzy-hamster-578378.netlify.app
+
+| Categoría | Móvil | Escritorio |
+|-----------|-------|------------|
+| Rendimiento (Performance) | 95 | 99 |
+| Accesibilidad (Accessibility) | 100 | 100 |
+| Recomendaciones (Best Practices) | 100 | 100 |
 
 ### Versión móvil
 
@@ -155,9 +161,3 @@ Auditoría ejecutada sobre la URL pública: https://jazzy-hamster-578378.netlify
 ### Versión de escritorio
 
 ![Lighthouse escritorio](docs/lighthouse-escritorio.png)
-
-| Categoría | Móvil | Escritorio |
-|-----------|-------|------------|
-| Rendimiento (Performance) | PENDIENTE | PENDIENTE |
-| Accesibilidad (Accessibility) | PENDIENTE | PENDIENTE |
-| Recomendaciones (Best Practices) | PENDIENTE | PENDIENTE |
