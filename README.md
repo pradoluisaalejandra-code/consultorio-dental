@@ -20,8 +20,8 @@ https://jazzy-hamster-578378.netlify.app (HTTPS, accesible desde cualquier dispo
 
 ### Credenciales de prueba del panel de administración
 
-- **Correo:** `admin12@gmail.com`
-- **Contraseña:** `ESCRIBIR_CONTRASEÑA_DEL_PERSONAL`
+- **Correo:** `pradoluisaalejandra@gmail.com`
+- **Contraseña:** `111111111`
 
 ### Tecnologías
 
